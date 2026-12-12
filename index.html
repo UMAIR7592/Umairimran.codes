@@ -1850,6 +1850,48 @@
                 text-align: center;
             }
         }
+    
+        /* Professional portfolio refresh */
+        :root { --primary:#67e8f9; --secondary:#38bdf8; --tertiary:#818cf8; --accent:#a5f3fc; --dark-bg:#070b14; --dark-surface:#0d1626; --dark-card:#111f33; --text-primary:#edf5ff; --text-secondary:#a9b8ca; --glass-bg:rgba(15,27,45,.72); --glass-border:rgba(148,190,220,.16); }
+        html { scroll-behavior:smooth; } body { background:#070b14; color:var(--text-primary); font-family:'Inter',sans-serif; }
+        section { min-height:auto; padding:110px 0; scroll-snap-align:none; overflow:visible; }
+        #hero { min-height:100vh; background:radial-gradient(ellipse at 78% 25%,rgba(56,189,248,.16),transparent 36%),radial-gradient(ellipse at 12% 78%,rgba(129,140,248,.12),transparent 32%),linear-gradient(135deg,#070b14,#0b1423 55%,#0a1020); }
+        #hero::before { background:radial-gradient(circle at 80% 30%,rgba(56,189,248,.12),transparent 38%),radial-gradient(circle at 20% 80%,rgba(129,140,248,.09),transparent 34%); } #hero::after { opacity:.12; }
+        h1,h2,h3 { font-family:'Inter',sans-serif; letter-spacing:-.035em; }
+        .hero-content h1 { font-size:clamp(2.7rem,7vw,5.6rem); line-height:1.06; background:linear-gradient(100deg,#f8fbff 5%,#8be9f7 55%,#8da9ff 100%); -webkit-background-clip:text; background-clip:text; filter:none; text-shadow:none; animation:none; }
+        .hero-content p { font-size:clamp(1.05rem,2vw,1.35rem); color:#b8c9dc; }
+        .navbar { background:rgba(7,11,20,.78); border:1px solid rgba(148,190,220,.15); backdrop-filter:blur(18px); border-radius:999px; }
+        .nav-link { color:#b8c9dc; } .nav-link.active,.nav-link:hover { color:#67e8f9; }
+        .section-title { color:#f3f8ff; font-size:clamp(2rem,4vw,3.2rem); margin:0 0 1rem; }
+        .eyebrow,.project-type { color:#67e8f9; font-size:.75rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+        .section-intro { max-width:680px; color:#a9b8ca; margin:0 0 2.5rem; }
+        #about .about-text h2 { color:#f4f8ff; text-shadow:none; font-size:clamp(2rem,4vw,3rem); line-height:1.12; margin:.6rem 0 1.2rem; }
+        #about .about-text p { background:none; border:0; padding:0; color:#b8c9dc; text-shadow:none; font-size:1rem; line-height:1.85; }
+        .about-actions { margin-top:1.5rem; } .btn { border-radius:12px; font-size:.92rem; }
+        .btn-primary { background:linear-gradient(110deg,#67e8f9,#60a5fa); color:#06111d; box-shadow:0 8px 28px rgba(56,189,248,.16); }
+        .btn-secondary { background:rgba(255,255,255,.04); border:1px solid rgba(148,190,220,.22); color:#e7f1fb; }
+        .skills-container,.projects-container { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:1.2rem; }
+        .skill-category,.project-card { background:linear-gradient(145deg,rgba(17,31,51,.92),rgba(10,20,35,.92)); border:1px solid rgba(148,190,220,.14); border-radius:20px; padding:1.6rem; box-shadow:0 18px 50px rgba(0,0,0,.16); transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease; }
+        .skill-category:hover,.project-card:hover { transform:translateY(-6px); border-color:rgba(103,232,249,.38); box-shadow:0 24px 55px rgba(0,0,0,.26); }
+        .skill-category h3 { color:#f1f7ff; font-size:1.12rem; margin-bottom:1rem; }
+        .skill-tags,.project-tech { display:flex; flex-wrap:wrap; gap:.55rem; }
+        .skill-tags span,.project-tech span { color:#b9ccdf; background:rgba(103,232,249,.07); border:1px solid rgba(103,232,249,.14); border-radius:999px; padding:.42rem .72rem; font-size:.78rem; }
+        .project-card { padding:0; overflow:hidden; display:flex; flex-direction:column; }
+        .project-icon { height:150px; display:grid; place-items:center; color:#7ddff2; font-size:3rem; background:radial-gradient(circle at 50% 30%,rgba(56,189,248,.18),transparent 65%),linear-gradient(135deg,#101e33,#0b1423); border-bottom:1px solid rgba(148,190,220,.12); }
+        .project-info { padding:1.5rem; display:flex; flex-direction:column; align-items:flex-start; gap:.85rem; flex:1; }
+        .project-info h3 { color:#f4f8ff; font-size:1.25rem; margin:0; } .project-info p { color:#aebfd2; font-size:.93rem; line-height:1.75; }
+        .project-links { margin-top:auto; padding-top:.5rem; } .project-link { color:#67e8f9; border:1px solid rgba(103,232,249,.22); border-radius:10px; padding:.65rem .9rem; text-decoration:none; }
+        .contact-info h2 { color:#f4f8ff; font-size:clamp(2rem,4vw,3rem); line-height:1.1; margin:.5rem 0 1rem; } .contact-info p { color:#aebfd2; }
+        .contact-email { margin-top:1.2rem; color:#67e8f9!important; }
+        .contact-form { background:rgba(17,31,51,.8); border:1px solid rgba(148,190,220,.15); border-radius:20px; padding:1.6rem; }
+        .form-control { background:#091321!important; border:1px solid rgba(148,190,220,.2)!important; color:#f3f8ff!important; border-radius:10px!important; }
+        .form-control:focus { outline:2px solid rgba(103,232,249,.3); border-color:#67e8f9!important; } .form-group label { color:#c6d5e5; }
+        .submit-btn { background:linear-gradient(110deg,#67e8f9,#60a5fa); color:#06111d; border:0; border-radius:10px; padding:.9rem 1.2rem; font-weight:700; cursor:pointer; }
+        .submit-btn:disabled { opacity:.65; cursor:wait; } .form-status { min-height:1.4em; margin-top:.8rem; color:#8ee7f5; font-size:.9rem; }
+        footer { background:#060a12; border-top:1px solid rgba(148,190,220,.12); }
+        @media(max-width:768px) { section { padding:82px 0; } .navbar { width:calc(100% - 28px); } .about-container,.contact-container { gap:2rem; } .project-icon { height:120px; } }
+        @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; } }
+
     </style>
 </head>
 <body>
@@ -1887,29 +1929,24 @@
         <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
             <h1>MUHAMMAD UMAIR</h1>
             <p class="typewriter">
-                <span class="typewriter-text">AI Engineering Student | C++ Developer | Future Innovator</span>
+                <span class="typewriter-text">AI / Machine Learning Engineer | Python • C++ • Intelligent Systems</span>
             </p>
             <div class="hero-buttons">
     <a href="https://github.com/UMAIR7592" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🚀 View Projects</a>
-    <a href="MY RESUME2222.pdf"class="btn btn-secondary" download>MY Resume</a>
+    <a href="Muhammad_Umair_Resume.pdf" class="btn btn-secondary" download>Download Resume</a>
 </div>
 
         </div>
     </section>
 
     <!-- About Section -->
-    <section id="about">
-        <div class="container about-container">
-            <div class="about-img" data-aos="fade-right" data-aos-duration="1000">
-                <img src="https://i.ibb.co/84YTPFDT/picofme.png" alt="Muhammad Umair" class="profile-img">
-            </div>
-            <div class="about-text" data-aos="fade-left" data-aos-duration="1000">
-                <h2> ABOUT ME</h2>   
-                <p>I’m Muhammad Umair, a dedicated and aspiring Artificial Intelligence student at UET Lahore with a strong interest in building intelligent, user-centric digital solutions. My expertise spans across C++, Python, and web development, with a passion for solving real-world problems through code. I’ve developed multiple academic and personal projects that reflect my command over both frontend and backend technologies, as well as my growing skills in AI and machine learning. I take pride in writing clean, efficient, and scalable code, and I’m always eager to explore new tools and technologies. With a strong foundation in software engineering principles, a commitment to continuous learning, and a collaborative mindset, I aim to contribute meaningfully to the tech industry and help shape the future of AI-driven innovation.</p>
-
-            </div>
-        </div>
-    </section>
+    <section id="about"><div class="container about-container">
+      <div class="about-img" data-aos="fade-right"><img src="https://i.ibb.co/84YTPFDT/picofme.png" alt="Muhammad Umair" class="profile-img"></div>
+      <div class="about-text" data-aos="fade-left"><p class="eyebrow">ABOUT ME</p><h2>Building intelligent solutions with purpose.</h2>
+        <p>I’m Muhammad Umair, a BS Artificial Intelligence student at the University of Engineering and Technology (UET), Lahore. I work across Python, C++, and machine learning, with hands-on experience in supervised learning, data analysis, and FPGA-based digital design.</p>
+        <p>My projects combine problem-solving, algorithmic thinking, and practical engineering. I’m currently focused on strengthening my AI/ML foundations and building reliable software systems.</p>
+        <div class="about-actions"><a class="btn btn-primary" href="#projects">Explore Projects</a><a class="btn btn-secondary" href="Muhammad_Umair_Resume.pdf" download>View Resume</a></div>
+      </div></div></section>
 
     <!-- Timeline Section -->
     <section id="timeline">
@@ -1988,172 +2025,36 @@
     </section>
 
     <!-- Skills Section -->
-    <section id="skills">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-down">The Arsenal</h2>
-            <div class="skills-container">
-                <div class="skill-category" data-aos="fade-up" data-aos-delay="100">
-                    <h3>Programming</h3>
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span class="skill-name">C++</span>
-                            <span class="skill-percent">90%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 90%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span class="skill-name">Python</span>
-                            <span class="skill-percent">80%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 80%"></div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="skill-category" data-aos="fade-up" data-aos-delay="200">
-                    <h3>Frontend</h3>
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span class="skill-name">HTML/CSS</span>
-                            <span class="skill-percent">85%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 85%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span class="skill-name">JavaScript</span>
-                            <span class="skill-percent">75%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 75%"></div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="skill-category" data-aos="fade-up" data-aos-delay="300">
-                    <h3>BACK-END</h3>
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span class="skill-name">PHP</span>
-                            <span class="skill-percent">70%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 85%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span class="skill-name">JavaScript</span>
-                            <span class="skill-percent">60%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 80%"></div>
-                        </div>
-                    </div>
-                    
-                </div>
-            </div>
-        </div>
-    </section>
+    <section id="skills"><div class="container"><p class="eyebrow">TECHNICAL EXPERTISE</p><h2 class="section-title">Skills & Technologies</h2>
+      <p class="section-intro">A practical toolkit for data-driven applications, intelligent systems, and software engineering.</p>
+      <div class="skills-container">
+        <article class="skill-category"><h3>Programming</h3><div class="skill-tags"><span>Python</span><span>C++</span><span>SQL</span></div></article>
+        <article class="skill-category"><h3>Machine Learning</h3><div class="skill-tags"><span>Supervised Learning</span><span>Regression</span><span>Classification</span><span>KNN</span><span>Naive Bayes</span><span>Decision Trees</span></div></article>
+        <article class="skill-category"><h3>Data & Libraries</h3><div class="skill-tags"><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>Seaborn</span><span>Jupyter Notebook</span></div></article>
+        <article class="skill-category"><h3>Engineering</h3><div class="skill-tags"><span>OOP</span><span>Data Structures</span><span>Algorithms</span><span>Relational Databases</span><span>FPGA / Digital Logic</span></div></article>
+        <article class="skill-category"><h3>Tools</h3><div class="skill-tags"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Xilinx Vivado</span><span>QuestaSim</span></div></article>
+      </div></div></section>
 
     <!-- Projects Section -->
-    <section id="projects">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-down">Creations of Logic</h2>
-            <div class="projects-container">
-                <div class="project-card" data-aos="zoom-in" data-aos-delay="100">
-                    <a href="https://imgbb.com/"><img src="https://i.ibb.co/MDcp085T/yu.png" alt="yu"></a>
-                    <div class="project-info">
-                        <h3>Tic Tac Toe - 3 Player CLI Game</h3>
-                        <p>Tic Tac Toe – 3-Player Edition is an interactive 4x4 command-line application designed to accommodate three participants (X, O, and Y), each competing to establish four consecutive symbols across rows, columns, or diagonals. The game incorporates dynamic turn-based mechanics, vibrant terminal aesthetics, and robust victory/draw evaluation logic.
-It offers a refined take on the classic game, serving as an ideal exercise in multidimensional arrays, control flow, and algorithmic thinking in C++.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/UMAIR7592/Tic-Tac-Toe-Game-3-players#" class="project-link"><i class="fab fa-github"></i> GitHub</a>
-                            <a href="https://github.com/UMAIR7592/Tic-Tac-Toe-Game-3-players#" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="project-card" data-aos="zoom-in" data-aos-delay="200">
-                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Smart Calculator" class="project-img">
-                    <div class="project-info">
-                        <h3>AI-SCIENTIFIC AI--SIENTIFIC--CALUCLATOR</h3>
-                        <p>Scientific AI Calculator is an advanced computational engine designed to intelligently parse and evaluate user-inputted mathematical expressions using natural language processing. By integrating artificial intelligence with algorithmic precision, it accurately interprets complex, multi-layered expressions while adhering to the BODMAS precedence rules. This project exemplifies the convergence of modern AI techniques with traditional computational logic, delivering an intuitive, efficient, and context-aware solution for both standard and scientific calculations.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/UMAIR7592/AI--SIENTIFIC--CALUCLATOR.git" class="project-link"><i class="fab fa-github"></i> GitHub</a>
-                            <a href="https://github.com/UMAIR7592/AI--SIENTIFIC--CALUCLATOR.git" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="project-card" data-aos="zoom-in" data-aos-delay="300">
-                    <a href="https://imgbb.com/"><img src="https://i.ibb.co/M596xh0x/key.jpg" alt="key"></a>
-                    <div class="project-info">
-                        <h3>VEHICHLE-RENTAL-SYSTEM</h3>
-                        <p>A structured and interactive C++ console application simulating real-world vehicle rentals with type-wise pricing, damage penalties, and emoji-enhanced UI.
-📌 Designed with modular code architecture and color-coded visuals to enhance usability and real-world logic simulation.
-</p>
-                    
-                        <div class="project-links">
-                            <a href="https://github.com/UMAIR7592/Vehichle-Rental-System.git" class="project-link"><i class="fab fa-github"></i> GitHub</a>
-                            <a href="https://github.com/UMAIR7592/Vehichle-Rental-System.git" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-   
+    <section id="projects"><div class="container"><p class="eyebrow">SELECTED WORK</p><h2 class="section-title">Projects</h2>
+      <p class="section-intro">A selection of academic and personal projects built through experimentation and engineering practice.</p><div class="projects-container">
+        <article class="project-card"><div class="project-icon"><i class="fas fa-microchip"></i></div><div class="project-info"><span class="project-type">FPGA • DIGITAL LOGIC DESIGN</span><h3>Parameterized ALU Design</h3><p>Designed a parameterized, synthesizable Arithmetic Logic Unit for the Nexys A7 FPGA, supporting arithmetic, logical, shift, and comparison operations with status flags through modular RTL design.</p><div class="project-tech"><span>Verilog HDL</span><span>Vivado</span><span>QuestaSim</span><span>FPGA</span></div><div class="project-links"><a href="https://github.com/UMAIR7592/Parameterized_ARITHMETIC_LOGIC_UNIT" class="project-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View Repository</a></div></div></article>
+        <article class="project-card"><div class="project-icon"><i class="fas fa-calculator"></i></div><div class="project-info"><span class="project-type">C++ • ALGORITHMS</span><h3>AI-Inspired Scientific Calculator</h3><p>A command-line calculator that parses natural-language-style mathematical input and evaluates expressions using correct BODMAS precedence, with input validation and ASCII character handling.</p><div class="project-tech"><span>C++</span><span>Parsing</span><span>Algorithms</span></div><div class="project-links"><a href="https://github.com/UMAIR7592/AI--SIENTIFIC--CALUCLATOR" class="project-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View Repository</a></div></div></article>
+        <article class="project-card"><div class="project-icon"><i class="fas fa-car-side"></i></div><div class="project-info"><span class="project-type">C++ • OBJECT-ORIENTED PROGRAMMING</span><h3>Vehicle Rental System</h3><p>A menu-driven rental application built with OOP to manage vehicle categories, models, bookings, returns, and vehicle-condition damage reports.</p><div class="project-tech"><span>C++</span><span>OOP</span><span>Problem Solving</span></div><div class="project-links"><a href="https://github.com/UMAIR7592/Vehichle-Rental-System" class="project-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View Repository</a></div></div></article>
+        <article class="project-card"><div class="project-icon"><i class="fas fa-gamepad"></i></div><div class="project-info"><span class="project-type">C++ • CONSOLE APPLICATION</span><h3>Three-Player Tic-Tac-Toe</h3><p>A three-player command-line game on a 4×4 board featuring turn management and row, column, and diagonal win-condition checks.</p><div class="project-tech"><span>C++</span><span>Arrays</span><span>Game Logic</span></div><div class="project-links"><a href="https://github.com/UMAIR7592/Tic-Tac-Toe-Game-3-players" class="project-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View Repository</a></div></div></article>
+      </div></div></section>
 
     <!-- Contact Section -->
-    <section id="contact">
-        <div class="container contact-container">
-            <div class="contact-info" data-aos="fade-right" data-aos-duration="1000">
-                <h2>Let's Connect</h2>
-                <p>Have a project in mind or want to discuss potential opportunities? Feel free to reach out! I'm always open to collaborating on interesting projects or just having a chat about technology.</p>
-                <div class="social-links">
-                    <a href="mailto:ui9090er@gmail.com" class="social-link" title="Email">
-  <i class="fas fa-envelope"></i> 
-</a>
-                    <a href="https://www.linkedin.com/in/muhammad-umair-imran-4246b8359" class="social-link" title="LinkedIn" target="_blank" rel="noopener noreferrer">
-  <i class="fab fa-linkedin-in"></i>
-</a>
-
-                    <a href="https://www.youtube.com/@BEAUTYOFISLAM-y6t" class="social-link" title="YouTube" target="_blank" rel="noopener noreferrer">
-  <i class="fab fa-youtube"></i>
-</a>
-
-                    <a href="https://github.com/UMAIR7592" class="social-link" title="GitHub" target="_blank" rel="noopener noreferrer">
-  <i class="fab fa-github"></i>
-</a>
-              </div>
-            </div>
-            <div class="contact-form" data-aos="fade-left" data-aos-duration="1000">
-                <form id="contactForm">
-                    <div class="form-group">
-                        <label for="name">Name</label>
-                        <input type="text" id="name" class="form-control" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" class="form-control" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" class="form-control" required></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn">Send Message</button>
-                </form>
-            </div>
-        </div>
-    </section>
+    <section id="contact"><div class="container contact-container">
+      <div class="contact-info" data-aos="fade-right"><p class="eyebrow">GET IN TOUCH</p><h2>Let’s build something meaningful.</h2><p>Have an internship opportunity, project idea, or question? Send me a message and I’ll get back to you.</p>
+        <div class="social-links"><a href="mailto:ui9090er@gmail.com" class="social-link" aria-label="Email"><i class="fas fa-envelope"></i></a><a href="https://www.linkedin.com/in/umair-me" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="https://github.com/UMAIR7592" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></div><p class="contact-email">ui9090er@gmail.com</p></div>
+      <div class="contact-form" data-aos="fade-left"><form id="contactForm" action="https://formsubmit.co/ajax/ui9090er@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New message from your portfolio"><input type="hidden" name="_template" value="table">
+        <div class="form-group"><label for="name">Your name</label><input type="text" id="name" name="name" class="form-control" autocomplete="name" required></div>
+        <div class="form-group"><label for="email">Your email</label><input type="email" id="email" name="email" class="form-control" autocomplete="email" required></div>
+        <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" class="form-control" rows="5" required></textarea></div>
+        <button type="submit" class="submit-btn">Send Message <i class="fas fa-arrow-right"></i></button><p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+      </form></div></div></section>
 
     <!-- Footer -->
     <footer>
@@ -2240,12 +2141,32 @@ It offers a refined take on the classic game, serving as an ideal exercise in mu
             });
         }
 
-        // Form submission
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Thank you for your message! I will get back to you soon.');
-            this.reset();
-        });
+        // Contact form: deliver messages through FormSubmit's email relay.
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const submitButton = contactForm.querySelector('button[type="submit"]');
+                const status = document.getElementById('formStatus');
+                const originalText = submitButton.innerHTML;
+                submitButton.disabled = true;
+                submitButton.innerHTML = 'Sending...';
+                status.textContent = '';
+                try {
+                    const response = await fetch(contactForm.action, { method: 'POST', body: new FormData(contactForm), headers: { 'Accept': 'application/json' } });
+                    const result = await response.json();
+                    if (!response.ok || result.success === 'false') throw new Error('Message could not be sent.');
+                    status.textContent = 'Thanks — your message has been sent successfully.';
+                    contactForm.reset();
+                } catch (error) {
+                    status.textContent = 'Sorry, the message could not be sent. Please email me directly at ui9090er@gmail.com.';
+                } finally {
+                    submitButton.disabled = false;
+                    submitButton.innerHTML = originalText;
+                }
+            });
+        }
+
 
         // Smooth navigation functionality
         function initNavigation() {
