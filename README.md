@@ -9,7 +9,7 @@ A modern, responsive personal portfolio website for **Muhammad Umair**, a BS Art
 
 The site presents my introduction, academic journey, skills, projects and contact details in a clean dark theme with glassmorphism cards. It is built with plain **HTML, CSS and JavaScript** in a single file, with no frameworks or build step.
 
-🔗 **Live website:** `https://your-live-link-here`  *(replace with your link)*
+🔗 **Live website:** `https://umairimrancodes.vercel.app/`  *(replace with your link)*
 
 ---
 
