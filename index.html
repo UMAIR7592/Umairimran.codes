@@ -308,6 +308,82 @@ footer{box-shadow:0 -1px 0 rgba(103,232,249,.25),0 -30px 60px -30px rgba(96,165,
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
 #skills .skill-category,#projects .project-card,#timeline .timeline-content{background:linear-gradient(160deg,rgba(18,32,58,.78),rgba(9,17,32,.7))}
 
+/* Final polish: eye-catching details */
+.scroll-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:1200;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);box-shadow:0 0 12px rgba(103,232,249,.6)}
+.to-top{position:fixed;right:22px;bottom:22px;z-index:1000;width:46px;height:46px;border-radius:14px;border:1px solid rgba(103,232,249,.35);background:rgba(10,18,32,.85);color:var(--cyan);font-size:1rem;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:all .3s;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--grad);color:#06111d;border-color:transparent}
+.hero-badge{display:inline-flex;align-items:center;gap:.65rem;padding:.5rem 1.1rem;margin-bottom:1.5rem;border-radius:999px;background:rgba(103,232,249,.08);border:1px solid rgba(103,232,249,.3);color:#c4f6fc;font-size:.82rem;font-weight:500;letter-spacing:.05em;box-shadow:0 0 24px rgba(56,189,248,.12)}
+.hero-badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(103,232,249,.7);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(103,232,249,0)}100%{box-shadow:0 0 0 0 rgba(103,232,249,0)}}
+.hero-content h1{background:linear-gradient(100deg,#f8fbff 0%,#8be9f7 40%,#8da9ff 70%,#f8fbff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nameShine 7s ease-in-out infinite alternate;filter:drop-shadow(0 6px 30px rgba(56,189,248,.25))}
+@keyframes nameShine{to{background-position:100% 0}}
+.hero-social{margin-top:2rem}
+.scroll-down{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:2;width:26px;height:42px;border:2px solid rgba(165,243,252,.5);border-radius:14px;display:block}
+.scroll-down span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--cyan);animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
+.section-title::after{content:'';display:block;width:64px;height:3px;margin-top:.9rem;border-radius:3px;background:var(--grad)}
+.journey-header .section-title::after{margin-left:auto;margin-right:auto}
+.glass{position:relative}
+.glass::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(103,232,249,.13),transparent 60%)}
+.glass:hover::before{opacity:1}
+.project-card:hover,.skill-category:hover{box-shadow:0 0 0 1px rgba(103,232,249,.3),0 26px 60px rgba(56,189,248,.16)}
+.project-icon i{filter:drop-shadow(0 0 14px rgba(103,232,249,.55));transition:transform .4s}
+.project-card:hover .project-icon i{transform:scale(1.12) rotate(-4deg)}
+.timeline-date{box-shadow:0 0 22px rgba(103,232,249,.15)}
+.footer-links{flex-wrap:wrap}
+@media(max-width:576px){.to-top{right:14px;bottom:14px}.scroll-down{display:none}}
+
+/* Advanced background tools: interactive canvas, animated beams, parallax, spotlight, 3D tilt */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:195deg}
+#hero{background:conic-gradient(from var(--ang) at 50% -12%,transparent 0 6%,rgba(96,165,250,.18) 10%,transparent 15%,rgba(129,140,248,.14) 21%,transparent 27%,rgba(103,232,249,.11) 33%,transparent 39%);animation:beamSweep 16s ease-in-out infinite alternate}
+@keyframes beamSweep{to{--ang:208deg}}
+.field{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#hero.has-field .particles{display:none}
+#hero.has-field::before{opacity:.35}
+.hero-spot{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--gx,72%) var(--gy,30%),rgba(103,232,249,.14),transparent 60%)}
+.orb{translate:0 var(--py,0px)}
+.project-card,.skill-category{transform-style:preserve-3d}
+.project-card:hover,.skill-category:hover{transform:perspective(1000px) translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+
+/* Contact: professional split panel */
+.contact-wrap{max-width:1040px}
+.contact-head{text-align:center;margin-bottom:2.6rem}
+.contact-head h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:1rem;color:#f4f8ff}
+.contact-head p:not(.eyebrow){color:#c3d3e4;max-width:56ch;margin:0 auto}
+.contact-panel{display:grid;grid-template-columns:5fr 7fr;border-radius:28px;overflow:hidden;border:1px solid rgba(148,190,220,.2);background:rgba(8,15,28,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07)}
+.contact-side{position:relative;display:flex;flex-direction:column;gap:1.8rem;padding:2.6rem 2.1rem;border-right:1px solid rgba(148,190,220,.16);overflow:hidden;
+  background:radial-gradient(circle at 0% 0%,rgba(56,189,248,.3),transparent 55%),radial-gradient(circle at 100% 100%,rgba(129,140,248,.3),transparent 55%),linear-gradient(160deg,#0d1b36,#0a1326)}
+.contact-side::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(148,190,220,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,190,220,.07) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:linear-gradient(160deg,#000,transparent 75%);mask-image:linear-gradient(160deg,#000,transparent 75%)}
+.contact-side>*{position:relative}
+.contact-side h3{font-size:1.35rem;color:#fff;margin-bottom:.5rem}
+.side-sub,.main-sub{color:#aebfd2;font-size:.92rem}
+.info-list{display:flex;flex-direction:column;gap:.7rem}
+.info-row{display:flex;align-items:center;gap:1rem;padding:.85rem 1rem;border-radius:16px;text-decoration:none;color:inherit;background:rgba(255,255,255,.035);border:1px solid rgba(148,190,220,.14);transition:background .3s,border-color .3s,transform .3s}
+a.info-row:hover{background:rgba(103,232,249,.09);border-color:rgba(103,232,249,.4);transform:translateX(4px)}
+.info-icon{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;font-size:1.05rem;color:#06111d;background:var(--grad);box-shadow:0 8px 22px rgba(56,189,248,.28)}
+.info-text{display:flex;flex-direction:column;min-width:0;flex:1}
+.info-label{font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.info-value{font-size:.9rem;font-weight:500;color:#eaf3fb;overflow-wrap:anywhere}
+.info-arrow{flex:none;font-size:.8rem;color:#8fb3cc;transition:color .3s,transform .3s}
+a.info-row:hover .info-arrow{color:var(--cyan);transform:translateX(4px)}
+.contact-main{padding:2.6rem 2.4rem}
+.contact-card-title{font-size:1.35rem;color:#f4f8ff;margin-bottom:.5rem}
+.main-sub{margin-bottom:1.8rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.contact-main .float{position:relative;margin-bottom:1.1rem}
+.contact-main .float .form-control{padding:1.45rem .95rem .55rem;background:rgba(5,10,20,.7);border-radius:12px}
+.contact-main .float label{position:absolute;left:.95rem;top:.95rem;margin:0;display:block;color:#8aa0b8;font-size:.95rem;pointer-events:none;transition:top .2s,font-size .2s,color .2s}
+.contact-main .float .form-control:focus+label,.contact-main .float .form-control:not(:placeholder-shown)+label{top:.42rem;font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
+.contact-main textarea.form-control{min-height:150px}
+.submit-btn{position:relative;overflow:hidden}
+.submit-btn::after{content:'';position:absolute;inset:0 auto 0 -60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transition:left .6s}
+.submit-btn:hover::after{left:130%}
+.form-status{border-radius:10px}
+.form-status.success{color:#86efac}
+.form-status a{color:var(--cyan);text-decoration:underline}
+@media(max-width:992px){.contact-panel{grid-template-columns:1fr}.contact-side{border-right:0;border-bottom:1px solid rgba(148,190,220,.16);padding:2rem 1.5rem}.contact-main{padding:2rem 1.5rem}.form-row{grid-template-columns:1fr;gap:0}}
+
 /* Reveal */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
@@ -342,6 +418,9 @@ footer{box-shadow:0 -1px 0 rgba(103,232,249,.25),0 -30px 60px -30px rgba(96,165,
 </style>
 </head>
 <body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<button class="to-top" id="toTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
 <!-- Navigation -->
 <nav class="navbar" aria-label="Main navigation">
   <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
@@ -369,10 +448,11 @@ footer{box-shadow:0 -1px 0 rgba(103,232,249,.25),0 -30px 60px -30px rgba(96,165,
 <main>
 <!-- Hero Section -->
 <section id="hero">
-  <div class="orb a"></div><div class="orb b"></div>
+  <div class="orb a"></div><div class="orb b"></div><div class="hero-spot" aria-hidden="true"></div>
   <div class="particles" id="particles" aria-hidden="true"></div>
   <div class="container">
     <div class="hero-content">
+      <span class="hero-badge">BS Artificial Intelligence • UET Lahore</span>
       <h1>MUHAMMAD UMAIR</h1>
       <p>AI / Machine Learning Engineer | Python • C++ • Intelligent Systems</p>
       <p class="typewriter"><span class="typewriter-text">AI Engineering Student | C++ Developer | Future Innovator</span></p>
@@ -380,8 +460,14 @@ footer{box-shadow:0 -1px 0 rgba(103,232,249,.25),0 -30px 60px -30px rgba(96,165,
         <a href="https://github.com/UMAIR7592" class="btn btn-primary" target="_blank" rel="noopener noreferrer">🚀 View Projects</a>
         <a href="Muhammad_Umair__Resume.pdf" class="btn btn-secondary" download>Download Resume</a>
       </div>
+      <div class="social-links hero-social">
+        <a href="mailto:2025sai090@student.uet.edu.pk" class="social-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/umair-me" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/UMAIR7592" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      </div>
     </div>
   </div>
+  <a href="#about" class="scroll-down" aria-label="Scroll to About section"><span></span></a>
 </section>
 
 <!-- About Section -->
@@ -484,27 +570,56 @@ footer{box-shadow:0 -1px 0 rgba(103,232,249,.25),0 -30px 60px -30px rgba(96,165,
 
 <!-- Contact Section -->
 <section id="contact">
-  <div class="container contact-container">
-    <div class="contact-info reveal">
+  <div class="container contact-wrap">
+    <div class="contact-head reveal">
       <p class="eyebrow">Get in touch</p>
       <h2>Let’s build something meaningful.</h2>
       <p>Have an internship opportunity, project idea, or question? Send me a message and I’ll get back to you.</p>
-      <div class="social-links">
-        <a href="mailto:2025sai090@student.uet.edu.pk" class="social-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
-        <a href="https://www.linkedin.com/in/umair-me" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-        <a href="https://github.com/UMAIR7592" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-      </div>
-      <p class="contact-email">2025sai090@student.uet.edu.pk</p>
     </div>
-    <div class="contact-form glass reveal">
-      <form id="contactForm" action="https://formsubmit.co/ajax/2025sai090@student.uet.edu.pk" method="POST">
-        <input type="hidden" name="_subject" value="New message from your portfolio"><input type="hidden" name="_template" value="table">
-        <div class="form-group"><label for="name">Your name</label><input type="text" id="name" name="name" class="form-control" autocomplete="name" required></div>
-        <div class="form-group"><label for="email">Your email</label><input type="email" id="email" name="email" class="form-control" autocomplete="email" required></div>
-        <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" class="form-control" rows="5" required></textarea></div>
-        <button type="submit" class="submit-btn">Send Message <i class="fas fa-arrow-right"></i></button>
-        <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
-      </form>
+
+    <div class="contact-panel reveal">
+      <aside class="contact-side">
+        <div>
+          <h3>Contact information</h3>
+          <p class="side-sub">Reach me directly through any of these channels.</p>
+        </div>
+        <div class="info-list">
+          <a href="mailto:2025sai090@student.uet.edu.pk" class="info-row" aria-label="Email">
+            <span class="info-icon"><i class="fas fa-envelope"></i></span>
+            <span class="info-text"><span class="info-label">Email</span><span class="info-value">2025sai090@student.uet.edu.pk</span></span>
+            <i class="fas fa-arrow-right info-arrow" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/umair-me" class="info-row" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <span class="info-icon"><i class="fab fa-linkedin-in"></i></span>
+            <span class="info-text"><span class="info-label">LinkedIn</span><span class="info-value">linkedin.com/in/umair-me</span></span>
+            <i class="fas fa-arrow-right info-arrow" aria-hidden="true"></i>
+          </a>
+          <a href="https://github.com/UMAIR7592" class="info-row" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <span class="info-icon"><i class="fab fa-github"></i></span>
+            <span class="info-text"><span class="info-label">GitHub</span><span class="info-value">github.com/UMAIR7592</span></span>
+            <i class="fas fa-arrow-right info-arrow" aria-hidden="true"></i>
+          </a>
+          <div class="info-row static">
+            <span class="info-icon"><i class="fas fa-graduation-cap"></i></span>
+            <span class="info-text"><span class="info-label">University</span><span class="info-value">UET, Lahore</span></span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="contact-main">
+        <h3 class="contact-card-title">Send a message</h3>
+        <p class="main-sub">Fill in the form below and I’ll get back to you.</p>
+        <form id="contactForm" action="https://formsubmit.co/ajax/2025sai090@student.uet.edu.pk" method="POST">
+          <input type="hidden" name="_subject" value="New message from your portfolio"><input type="hidden" name="_template" value="table">
+          <div class="form-row">
+            <div class="form-group float"><input type="text" id="name" name="name" class="form-control" placeholder=" " autocomplete="name" required><label for="name">Your name</label></div>
+            <div class="form-group float"><input type="email" id="email" name="email" class="form-control" placeholder=" " autocomplete="email" required><label for="email">Your email</label></div>
+          </div>
+          <div class="form-group float"><textarea id="message" name="message" class="form-control" placeholder=" " rows="5" required></textarea><label for="message">Message</label></div>
+          <button type="submit" class="submit-btn">Send Message <i class="fas fa-paper-plane"></i></button>
+          <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
   </div>
 </section>
@@ -519,6 +634,8 @@ footer{box-shadow:0 -1px 0 rgba(103,232,249,.25),0 -30px 60px -30px rgba(96,165,
       <a href="#skills" class="footer-link" aria-label="Skills"><i class="fas fa-code"></i></a>
       <a href="#projects" class="footer-link" aria-label="Projects"><i class="fas fa-project-diagram"></i></a>
       <a href="#contact" class="footer-link" aria-label="Contact"><i class="fas fa-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/umair-me" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://github.com/UMAIR7592" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
     </div>
     <p class="copyright">&copy; Muhammad Umair Imran • AI Engineer</p>
   </div>
@@ -553,7 +670,14 @@ footer{box-shadow:0 -1px 0 rgba(103,232,249,.25),0 -30px 60px -30px rgba(96,165,
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+          // After the entrance animation, drop the reveal classes so hover/tilt transforms can work.
+          (function (t) { setTimeout(function () { t.classList.remove('reveal', 'in'); }, 900); })(e.target);
+        }
+      });
     }, { threshold: .1, rootMargin: '0px 0px -40px 0px' });
     items.forEach(function (el) { io.observe(el); });
   } else { items.forEach(function (el) { el.classList.add('in'); }); }
@@ -592,6 +716,128 @@ footer{box-shadow:0 -1px 0 rgba(103,232,249,.25),0 -30px 60px -30px rgba(96,165,
   window.addEventListener('scroll', setActive, { passive: true });
   setActive();
 
+  // Interactive "neural network" canvas background (pauses when off-screen or tab hidden)
+  function NeuralField(section, o) {
+    var cv = document.createElement('canvas');
+    cv.className = 'field';
+    cv.setAttribute('aria-hidden', 'true');
+    section.insertBefore(cv, section.firstChild);
+    var ctx = cv.getContext('2d');
+    if (!ctx) return;
+    var W = 0, H = 0, pts = [], mouse = { x: -1e4, y: -1e4 }, running = false, onScreen = true, raf = 0;
+
+    function build() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = section.clientWidth; H = section.clientHeight;
+      cv.width = Math.max(1, W * dpr); cv.height = Math.max(1, H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.min(o.max, Math.round(W * H / o.density));
+      pts = [];
+      for (var i = 0; i < n; i++) {
+        pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * o.speed, vy: (Math.random() - .5) * o.speed, r: Math.random() * 1.5 + .8 });
+      }
+      draw();
+    }
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      var L2 = o.link * o.link, R2 = o.reach * o.reach, i, j, p, q, dx, dy, d2, a;
+      for (i = 0; i < pts.length; i++) {
+        p = pts[i];
+        if (running) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > W) p.vx *= -1;
+          if (p.y < 0 || p.y > H) p.vy *= -1;
+        }
+        for (j = i + 1; j < pts.length; j++) {
+          q = pts[j]; dx = p.x - q.x; dy = p.y - q.y; d2 = dx * dx + dy * dy;
+          if (d2 < L2) {
+            a = (1 - d2 / L2) * o.alpha;
+            ctx.strokeStyle = 'rgba(103,232,249,' + a.toFixed(3) + ')';
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          }
+        }
+        dx = p.x - mouse.x; dy = p.y - mouse.y; d2 = dx * dx + dy * dy;
+        if (d2 < R2) {
+          a = (1 - d2 / R2) * 0.7;
+          ctx.strokeStyle = 'rgba(167,139,250,' + a.toFixed(3) + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+          if (running) { p.x -= dx * 0.004; p.y -= dy * 0.004; }
+        }
+        ctx.fillStyle = 'rgba(165,243,252,' + Math.min(o.alpha * 2.4, 0.9).toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
+      }
+    }
+    function loop() { if (!running) return; draw(); raf = requestAnimationFrame(loop); }
+    function start() { if (reduce || running || !onScreen || document.hidden) return; running = true; raf = requestAnimationFrame(loop); }
+    function stop() { running = false; cancelAnimationFrame(raf); }
+
+    section.addEventListener('mousemove', function (e) { var r = section.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+    section.addEventListener('mouseleave', function () { mouse.x = mouse.y = -1e4; });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; if (onScreen) start(); else stop(); }).observe(section);
+    }
+    var rt;
+    function onResize() { clearTimeout(rt); rt = setTimeout(build, 200); }
+    if ('ResizeObserver' in window) new ResizeObserver(onResize).observe(section);
+    else window.addEventListener('resize', onResize);
+    build(); start();
+  }
+
+  var heroEl = document.getElementById('hero');
+  if (heroEl) {
+    heroEl.classList.add('has-field');
+    NeuralField(heroEl, { density: 13000, max: 95, speed: .35, link: 140, reach: 170, alpha: .34 });
+    // Cursor spotlight + scroll parallax for the hero glow orbs
+    heroEl.addEventListener('mousemove', function (e) {
+      var r = heroEl.getBoundingClientRect();
+      heroEl.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+      heroEl.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    });
+    if (!reduce) window.addEventListener('scroll', function () {
+      if (window.scrollY < 900) heroEl.style.setProperty('--py', (window.scrollY * .22) + 'px');
+    }, { passive: true });
+  }
+  ['timeline', 'skills', 'projects', 'contact'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) NeuralField(el, { density: 30000, max: 50, speed: .25, link: 150, reach: 150, alpha: .18 });
+  });
+
+  // 3D tilt on skill and project cards
+  if (!reduce) {
+    document.querySelectorAll('.project-card, .skill-category').forEach(function (el) {
+      el.addEventListener('mousemove', function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        el.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg');
+        el.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg');
+      });
+      el.addEventListener('mouseleave', function () { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+    });
+  }
+
+  // Scroll progress bar + back-to-top button
+  var bar = document.getElementById('scrollProgress'), topBtn = document.getElementById('toTop');
+  function onScrollUi() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(window.scrollY / h, 1) : 0) + ')';
+    if (topBtn) topBtn.classList.toggle('show', window.scrollY > 600);
+  }
+  window.addEventListener('scroll', onScrollUi, { passive: true });
+  onScrollUi();
+  if (topBtn) topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+
+  // Cursor spotlight on cards
+  document.querySelectorAll('.glass').forEach(function (el) {
+    el.addEventListener('mousemove', function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
   // Contact form: FormSubmit AJAX relay (unchanged endpoint and field names)
   var form = document.getElementById('contactForm');
   if (form) {
@@ -599,7 +845,7 @@ footer{box-shadow:0 -1px 0 rgba(103,232,249,.25),0 -30px 60px -30px rgba(96,165,
       e.preventDefault();
       var btn = form.querySelector('button[type="submit"]'), status = document.getElementById('formStatus'), orig = btn.innerHTML;
       btn.disabled = true; btn.innerHTML = 'Sending...';
-      status.textContent = ''; status.classList.remove('error');
+      status.textContent = ''; status.classList.remove('error', 'success');
       try {
         var res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
         var result = {};
@@ -608,6 +854,7 @@ footer{box-shadow:0 -1px 0 rgba(103,232,249,.25),0 -30px 60px -30px rgba(96,165,
           var se = new Error(result.message || 'Message could not be sent.'); se.fromServer = true; throw se;
         }
         status.textContent = 'Thanks — your message has been sent successfully.';
+        status.classList.add('success');
         form.reset();
       } catch (err) {
         console.error('Contact form error:', err);
@@ -617,7 +864,12 @@ footer{box-shadow:0 -1px 0 rgba(103,232,249,.25),0 -30px 60px -30px rgba(96,165,
           : (location.protocol === 'file:'
               ? 'The form cannot send when the page is opened as a local file. Please open the hosted website, or run it from a local server.'
               : 'Network error. Please check your connection and try again.');
-        status.textContent = hint + ' You can also email me directly at 2025sai090@student.uet.edu.pk.';
+        status.textContent = hint + ' You can also email me directly at 2025sai090@student.uet.edu.pk, or ';
+        var body = 'Name: ' + form.querySelector('#name').value + '\nEmail: ' + form.querySelector('#email').value + '\n\n' + form.querySelector('#message').value;
+        var fb = document.createElement('a');
+        fb.href = 'mailto:2025sai090@student.uet.edu.pk?subject=' + encodeURIComponent('Message from portfolio') + '&body=' + encodeURIComponent(body);
+        fb.textContent = 'open your email app with this message.';
+        status.appendChild(fb);
       } finally {
         btn.disabled = false; btn.innerHTML = orig;
       }
